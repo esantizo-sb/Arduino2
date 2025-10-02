@@ -226,829 +226,174 @@
     </div>
 
     <!-- Pantalla de Evaluación (Código) -->
-    <div id="evaluation-screen" class="container hidden">
+  <div id="evaluation-screen" class="container hidden">
         <header class="text-center">
-            <h1 class="text-3xl font-bold text-gray-800">Tarea: Secuencia de LEDs</h1>
-            <div id="admin-message" class="hidden mt-4 text-green-600 font-bold">
-                <p>Modo Administrador: Las soluciones están disponibles en el editor de código.</p>
-            </div>
+            <h1 class="text-3xl font-bold text-gray-800">Tarea Práctica: Secuencia de LEDs</h1>
+            <div id="admin-message" class="hidden mt-4 text-green-600 font-bold"><p>Modo Administrador: Las soluciones se cargan automáticamente.</p></div>
             <p id="score-display" class="mt-4 text-xl font-bold text-blue-600">Puntuación: 0 / 150</p>
             <div class="mt-2 text-gray-600">
                 <label for="sequence-selector" class="block text-sm font-semibold mb-2">Seleccionar Tarea:</label>
-                <select id="sequence-selector" class="mb-4 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"></select>
-                <p>Escribe el código para Arduino que replique la siguiente secuencia de LEDs. El orden de encendido y apagado es crucial.</p>
+                <select id="sequence-selector" class="mb-4 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"></select>
+                <p class="mt-2 text-sm text-indigo-600 font-semibold">Elige una evaluación. Solo la que selecciones al momento de finalizar será calificada.</p>
+                <p class="mt-4">Escribe el código para Arduino que replique la siguiente secuencia de LEDs.</p>
                 <ul id="instructions-list" class="list-disc list-inside text-left mt-4 mx-auto w-fit"></ul>
             </div>
         </header>
 
         <div class="responsive-grid">
-            <!-- Sección de Simulación -->
             <div class="card">
                 <h2 class="text-xl font-bold mb-4">Simulador de Circuito</h2>
                 <div class="flex flex-col items-center justify-center p-4">
-                    <img src="https://i.postimg.cc/Dz6khb2W/arduino.png" alt="Circuito de Arduino con LEDs y resistencias" class="w-full max-w-sm rounded-lg mb-8">
+                    <img src="https://i.postimg.cc/Dz6khb2W/arduino.png" alt="Circuito de Arduino con LEDs" class="w-full max-w-sm rounded-lg mb-8">
                     <div class="led-container w-full max-w-md">
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-13"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 13</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-12"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 12</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-11"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 11</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-10"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 10</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-9"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 9</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-8"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 8</span>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <div class="led-bulb" id="led-7"></div>
-                            <div class="pin-line"></div>
-                            <span class="pin-label">PIN 7</span>
-                        </div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-13"></div><div class="pin-line"></div><span class="pin-label">PIN 13</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-12"></div><div class="pin-line"></div><span class="pin-label">PIN 12</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-11"></div><div class="pin-line"></div><span class="pin-label">PIN 11</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-10"></div><div class="pin-line"></div><span class="pin-label">PIN 10</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-9"></div><div class="pin-line"></div><span class="pin-label">PIN 9</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-8"></div><div class="pin-line"></div><span class="pin-label">PIN 8</span></div>
+                        <div class="flex flex-col items-center"><div class="led-bulb" id="led-7"></div><div class="pin-line"></div><span class="pin-label">PIN 7</span></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sección de Código y Evaluación -->
             <div class="card">
                 <h2 class="text-xl font-bold mb-4">Editor de Código</h2>
                 <textarea id="code-editor" class="code-input" spellcheck="false" placeholder="Escribe tu código de Arduino aquí..."></textarea>
                 <div class="flex gap-4 mt-4">
-                    <button onclick="runCode()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300 transform hover:scale-105">
-                        <span id="run-button-text">Ejecutar Código</span>
-                    </button>
-                    <button onclick="submitCode()" class="flex-1 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition duration-300 transform hover:scale-105">
-                        Evaluar y Finalizar
-                    </button>
+                    <button onclick="runCode()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition transform hover:scale-105"><span id="run-button-text">Ejecutar Simulación</span></button>
+                    <button onclick="submitCode()" class="flex-1 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition transform hover:scale-105">Evaluar y Finalizar</button>
                 </div>
             </div>
         </div>
     </div>
     
-    <!-- Pantalla Final -->
     <div id="final-screen" class="container hidden">
         <div id="report-content" class="final-screen">
             <div id="report-metadata" class="mb-4 text-gray-600 text-left"></div>
             <h1 class="text-4xl font-bold text-gray-800 mb-4">¡Evaluación Completada!</h1>
             <p class="text-xl font-bold text-gray-600 mb-2">Puntuación Final:</p>
             <p id="final-score" class="text-6xl font-extrabold mb-4"></p>
-            
-            <div class="w-full bg-gray-200 rounded-full h-6 mb-8">
-                <div id="score-progress-bar" class="h-6 rounded-full text-center text-white font-bold text-sm leading-6" style="width: 0%">0%</div>
-            </div>
-
+            <div class="w-full bg-gray-200 rounded-full h-6 mb-8"><div id="score-progress-bar" class="h-6 rounded-full text-center text-white font-bold text-sm leading-6" style="width: 0%">0%</div></div>
             <div id="report-summary" class="text-left mt-6 p-4 rounded-lg bg-gray-50">
-                <div class="report-section">
-                    <h3 class="text-lg font-bold text-gray-700">Resumen de Preguntas</h3>
-                    <div id="questions-summary" class="text-sm text-gray-600"></div>
-                </div>
-                <div class="report-section">
-                    <h3 class="text-lg font-bold text-gray-700">Resumen de Código</h3>
-                    <div id="code-summary" class="text-sm text-gray-600"></div>
-                </div>
+                <div class="report-section"><h3 class="text-lg font-bold text-gray-700">Resumen de Preguntas</h3><div id="questions-summary" class="text-sm text-gray-600"></div></div>
+                <div class="report-section"><h3 class="text-lg font-bold text-gray-700">Resumen de Código</h3><div id="code-summary" class="text-sm text-gray-600"></div></div>
             </div>
         </div>
-
         <div class="text-center" id="download-section">
             <p class="mt-8 text-gray-600 font-semibold">Descarga tus resultados para completar el proceso.</p>
             <div class="flex justify-center mt-4 space-x-4">
-                <button onclick="downloadReport('pdf')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
-                    Descargar PDF
-                </button>
-                <button onclick="downloadReport('png')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
-                    Descargar Imagen
-                </button>
+                <button onclick="downloadReport('pdf')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition transform hover:scale-105">Descargar PDF</button>
+                <button onclick="downloadReport('png')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition transform hover:scale-105">Descargar Imagen</button>
             </div>
         </div>
     </div>
 
     <script>
         window.jsPDF = window.jspdf.jsPDF;
+        
         const ledPins = [13, 12, 11, 10, 9, 8, 7];
         const ledElements = ledPins.map(pin => document.getElementById(`led-${pin}`));
 
+        const setupCode = `void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(12, OUTPUT);\n  pinMode(11, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(9, OUTPUT);\n  pinMode(8, OUTPUT);\n  pinMode(7, OUTPUT);\n}\n\n`;
         const sequences = [
-            {
-                name: "Evaluación 1",
-                instructions: [
-                    "1. Enciende el LED en el PIN 13 por 500 ms.",
-                    "2. Apaga el LED del PIN 13 por 100 ms.",
-                    "3. Enciende el LED en el PIN 12 por 500 ms.",
-                    "4. Apaga el LED del PIN 12 por 100 ms.",
-                    "5. Continúa esta secuencia en orden descendente hasta el PIN 7.",
-                    "6. Después de apagar el último LED, espera 500 ms y reinicia el ciclo."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  delay(100);
-  digitalWrite(12, HIGH);
-  delay(500);
-  digitalWrite(12, LOW);
-  delay(100);
-  digitalWrite(11, HIGH);
-  delay(500);
-  digitalWrite(11, LOW);
-  delay(100);
-  digitalWrite(10, HIGH);
-  delay(500);
-  digitalWrite(10, LOW);
-  delay(100);
-  digitalWrite(9, HIGH);
-  delay(500);
-  digitalWrite(9, LOW);
-  delay(100);
-  digitalWrite(8, HIGH);
-  delay(500);
-  digitalWrite(8, LOW);
-  delay(100);
-  digitalWrite(7, HIGH);
-  delay(500);
-  digitalWrite(7, LOW);
-  delay(100);
-  delay(500);
-}`.trim()
-            },
-            {
-                name: "Evaluación 2",
-                instructions: [
-                    "1. Enciende los LEDs de los PINs 13 y 12 por 300 ms.",
-                    "2. Apaga los LEDs de los PINs 13 y 12 por 100 ms.",
-                    "3. Enciende los LEDs de los PINs 11 y 10 por 300 ms.",
-                    "4. Apaga los LEDs de los PINs 11 y 10 por 100 ms.",
-                    "5. Enciende los LEDs de los PINs 9 y 8 por 300 ms.",
-                    "6. Apaga los LEDs de los PINs 9 y 8 por 100 ms.",
-                    "7. Enciende el LED del PIN 7 por 300 ms.",
-                    "8. Apaga el LED del PIN 7 por 100 ms.",
-                    "9. Espera 500 ms y reinicia el ciclo."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(12, HIGH);
-  delay(300);
-  digitalWrite(13, LOW);
-  digitalWrite(12, LOW);
-  delay(100);
-  digitalWrite(11, HIGH);
-  digitalWrite(10, HIGH);
-  delay(300);
-  digitalWrite(11, LOW);
-  digitalWrite(10, LOW);
-  delay(100);
-  digitalWrite(9, HIGH);
-  digitalWrite(8, HIGH);
-  delay(300);
-  digitalWrite(9, LOW);
-  digitalWrite(8, LOW);
-  delay(100);
-  digitalWrite(7, HIGH);
-  delay(300);
-  digitalWrite(7, LOW);
-  delay(100);
-  delay(500);
-}`.trim()
-            },
-            {
-                name: "Evaluación 3",
-                instructions: [
-                    "1. Todos los LEDs deben encenderse a la vez por 750 ms.",
-                    "2. Todos los LEDs deben apagarse por 250 ms.",
-                    "3. Repite este ciclo de encendido y apagado de todos los LEDs juntos."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(12, HIGH);
-  digitalWrite(11, HIGH);
-  digitalWrite(10, HIGH);
-  digitalWrite(9, HIGH);
-  digitalWrite(8, HIGH);
-  digitalWrite(7, HIGH);
-  delay(750);
-  digitalWrite(13, LOW);
-  digitalWrite(12, LOW);
-  digitalWrite(11, LOW);
-  digitalWrite(10, LOW);
-  digitalWrite(9, LOW);
-  digitalWrite(8, LOW);
-  digitalWrite(7, LOW);
-  delay(250);
-}`.trim()
-            },
-            {
-                name: "Evaluación 4",
-                instructions: [
-                    "1. Enciende los LEDs en los pines 7, 9 y 11.",
-                    "2. Apágalos después de 500 ms.",
-                    "3. Enciende los LEDs en los pines 8, 10 y 12.",
-                    "4. Apágalos después de 500 ms.",
-                    "5. Repite la secuencia en un bucle infinito."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(7, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(12, OUTPUT);
-}
-void loop() {
-  digitalWrite(7, HIGH);
-  digitalWrite(9, HIGH);
-  digitalWrite(11, HIGH);
-  delay(500);
-  digitalWrite(7, LOW);
-  digitalWrite(9, LOW);
-  digitalWrite(11, LOW);
-  delay(500);
-  digitalWrite(8, HIGH);
-  digitalWrite(10, HIGH);
-  digitalWrite(12, HIGH);
-  delay(500);
-  digitalWrite(8, LOW);
-  digitalWrite(10, LOW);
-  digitalWrite(12, LOW);
-  delay(500);
-}`.trim()
-            },
-            {
-                name: "Evaluación 5",
-                instructions: [
-                    "1. Enciende los LEDs de los extremos (PINs 13 y 7) simultáneamente.",
-                    "2. Apágalos después de 400 ms.",
-                    "3. Enciende el siguiente par hacia el centro (PINs 12 y 8).",
-                    "4. Apágalos después de 400 ms.",
-                    "5. Continúa la secuencia hacia el centro (PINs 11 y 9).",
-                    "6. Apaga los LEDs después de 400 ms y reinicia el ciclo."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(7, HIGH);
-  delay(400);
-  digitalWrite(13, LOW);
-  digitalWrite(7, LOW);
-  delay(100);
-  digitalWrite(12, HIGH);
-  digitalWrite(8, HIGH);
-  delay(400);
-  digitalWrite(12, LOW);
-  digitalWrite(8, LOW);
-  delay(100);
-  digitalWrite(11, HIGH);
-  digitalWrite(9, HIGH);
-  delay(400);
-  digitalWrite(11, LOW);
-  digitalWrite(9, LOW);
-  delay(100);
-  digitalWrite(10, HIGH);
-  delay(400);
-  digitalWrite(10, LOW);
-  delay(100);
-}`.trim()
-            },
-            {
-                name: "Evaluación 6",
-                instructions: [
-                    "1. Enciende el LED en el PIN 13 por 200 ms.",
-                    "2. Enciende los LEDs de los PINs 12 y 11 por 200 ms.",
-                    "3. Enciende los LEDs de los PINs 10, 9 y 8 por 200 ms.",
-                    "4. Enciende el LED del PIN 7 por 200 ms.",
-                    "5. Después de la secuencia, apaga todos los LEDs y reinicia."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  delay(200);
-  digitalWrite(13, LOW);
-  digitalWrite(12, HIGH);
-  digitalWrite(11, HIGH);
-  delay(200);
-  digitalWrite(12, LOW);
-  digitalWrite(11, LOW);
-  digitalWrite(10, HIGH);
-  digitalWrite(9, HIGH);
-  digitalWrite(8, HIGH);
-  delay(200);
-  digitalWrite(10, LOW);
-  digitalWrite(9, LOW);
-  digitalWrite(8, LOW);
-  digitalWrite(7, HIGH);
-  delay(200);
-  digitalWrite(7, LOW);
-  delay(500);
-}`.trim()
-            },
-            {
-                name: "Evaluación 7",
-                instructions: [
-                    "1. Enciende un LED y luego apágalo en un patrón de 'carrera', del PIN 13 al PIN 7.",
-                    "2. Luego, invierte la secuencia y haz que el patrón vaya del PIN 7 al PIN 13.",
-                    "3. Cada LED debe permanecer encendido por 150 ms, con un breve retardo de 50 ms entre cada uno."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  delay(150);
-  digitalWrite(13, LOW);
-  delay(50);
-  digitalWrite(12, HIGH);
-  delay(150);
-  digitalWrite(12, LOW);
-  delay(50);
-  digitalWrite(11, HIGH);
-  delay(150);
-  digitalWrite(11, LOW);
-  delay(50);
-  digitalWrite(10, HIGH);
-  delay(150);
-  digitalWrite(10, LOW);
-  delay(50);
-  digitalWrite(9, HIGH);
-  delay(150);
-  digitalWrite(9, LOW);
-  delay(50);
-  digitalWrite(8, HIGH);
-  delay(150);
-  digitalWrite(8, LOW);
-  delay(50);
-  digitalWrite(7, HIGH);
-  delay(150);
-  digitalWrite(7, LOW);
-  delay(50);
-  digitalWrite(8, HIGH);
-  delay(150);
-  digitalWrite(8, LOW);
-  delay(50);
-  digitalWrite(9, HIGH);
-  delay(150);
-  digitalWrite(9, LOW);
-  delay(50);
-  digitalWrite(10, HIGH);
-  delay(150);
-  digitalWrite(10, LOW);
-  delay(50);
-  digitalWrite(11, HIGH);
-  delay(150);
-  digitalWrite(11, LOW);
-  delay(50);
-  digitalWrite(12, HIGH);
-  delay(150);
-  digitalWrite(12, LOW);
-  delay(50);
-  digitalWrite(13, HIGH);
-  delay(150);
-  digitalWrite(13, LOW);
-  delay(50);
-}`.trim()
-            },
-            {
-                name: "Evaluación 8",
-                instructions: [
-                    "1. Enciende todos los LEDs impares (PINs 13, 11, 9, 7) por 500 ms.",
-                    "2. Apágalos y enciende todos los LEDs pares (PINs 12, 10, 8) por 500 ms.",
-                    "3. Repite esta secuencia indefinidamente."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(11, HIGH);
-  digitalWrite(9, HIGH);
-  digitalWrite(7, HIGH);
-  delay(500);
-  digitalWrite(13, LOW);
-  digitalWrite(11, LOW);
-  digitalWrite(9, LOW);
-  digitalWrite(7, LOW);
-  delay(100);
-  digitalWrite(12, HIGH);
-  digitalWrite(10, HIGH);
-  digitalWrite(8, HIGH);
-  delay(500);
-  digitalWrite(12, LOW);
-  digitalWrite(10, LOW);
-  digitalWrite(8, LOW);
-  delay(100);
-}`.trim()
-            },
-            {
-                name: "Evaluación 9",
-                instructions: [
-                    "1. Enciende el LED en el PIN 13 y apágalo después de 1 segundo.",
-                    "2. Enciende el LED en el PIN 12 y apágalo después de 2 segundos.",
-                    "3. Enciende el LED en el PIN 11 y apágalo después de 3 segundos.",
-                    "4. Luego, apaga todos los LEDs y repite la secuencia."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  delay(1000);
-  digitalWrite(13, LOW);
-  digitalWrite(12, HIGH);
-  delay(2000);
-  digitalWrite(12, LOW);
-  digitalWrite(11, HIGH);
-  delay(3000);
-  digitalWrite(11, LOW);
-  delay(500);
-}`.trim()
-            },
-            {
-                name: "Evaluación 10",
-                instructions: [
-                    "1. Enciende todos los LEDs.",
-                    "2. Apaga los LEDs de forma secuencial, del PIN 13 al PIN 7.",
-                    "3. Después de que todos los LEDs estén apagados, espera 500 ms y reinicia el ciclo."
-                ],
-                correctCode: `
-void setup() {
-  pinMode(13, OUTPUT);
-  pinMode(12, OUTPUT);
-  pinMode(11, OUTPUT);
-  pinMode(10, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, OUTPUT);
-  pinMode(7, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(12, HIGH);
-  digitalWrite(11, HIGH);
-  digitalWrite(10, HIGH);
-  digitalWrite(9, HIGH);
-  digitalWrite(8, HIGH);
-  digitalWrite(7, HIGH);
-  delay(1000);
-  digitalWrite(13, LOW);
-  delay(200);
-  digitalWrite(12, LOW);
-  delay(200);
-  digitalWrite(11, LOW);
-  delay(200);
-  digitalWrite(10, LOW);
-  delay(200);
-  digitalWrite(9, LOW);
-  delay(200);
-  digitalWrite(8, LOW);
-  delay(200);
-  digitalWrite(7, LOW);
-  delay(200);
-  delay(500);
-}`.trim()
-            },
+            { name: "Evaluación 1: Secuencia Simple", instructions: ["1. Enciende los LEDs del 13 al 7, uno por uno.", "2. Cada LED debe durar 300 ms encendido.", "3. Apaga el LED anterior antes de encender el siguiente."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  delay(300);\n  digitalWrite(13, LOW);\n  digitalWrite(12, HIGH);\n  delay(300);\n  digitalWrite(12, LOW);\n  digitalWrite(11, HIGH);\n  delay(300);\n  digitalWrite(11, LOW);\n  digitalWrite(10, HIGH);\n  delay(300);\n  digitalWrite(10, LOW);\n  digitalWrite(9, HIGH);\n  delay(300);\n  digitalWrite(9, LOW);\n  digitalWrite(8, HIGH);\n  delay(300);\n  digitalWrite(8, LOW);\n  digitalWrite(7, HIGH);\n  delay(300);\n  digitalWrite(7, LOW);\n}` },
+            { name: "Evaluación 2: Parpadeo Total", instructions: ["1. Enciende todos los LEDs a la vez.", "2. Mantenlos encendidos por 800 ms.", "3. Apaga todos los LEDs a la vez.", "4. Mantenlos apagados por 800 ms y repite."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  digitalWrite(12, HIGH);\n  digitalWrite(11, HIGH);\n  digitalWrite(10, HIGH);\n  digitalWrite(9, HIGH);\n  digitalWrite(8, HIGH);\n  digitalWrite(7, HIGH);\n  delay(800);\n  digitalWrite(13, LOW);\n  digitalWrite(12, LOW);\n  digitalWrite(11, LOW);\n  digitalWrite(10, LOW);\n  digitalWrite(9, LOW);\n  digitalWrite(8, LOW);\n  digitalWrite(7, LOW);\n  delay(800);\n}` },
+            { name: "Evaluación 3: Ida y Vuelta", instructions: ["1. Enciende los LEDs del 13 al 7 secuencialmente (100 ms cada uno).", "2. Al llegar al 7, regresa la secuencia del 8 al 12."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  delay(100);\n  digitalWrite(13, LOW);\n  digitalWrite(12, HIGH);\n  delay(100);\n  digitalWrite(12, LOW);\n  digitalWrite(11, HIGH);\n  delay(100);\n  digitalWrite(11, LOW);\n  digitalWrite(10, HIGH);\n  delay(100);\n  digitalWrite(10, LOW);\n  digitalWrite(9, HIGH);\n  delay(100);\n  digitalWrite(9, LOW);\n  digitalWrite(8, HIGH);\n  delay(100);\n  digitalWrite(8, LOW);\n  digitalWrite(7, HIGH);\n  delay(100);\n  digitalWrite(7, LOW);\n  digitalWrite(8, HIGH);\n  delay(100);\n  digitalWrite(8, LOW);\n  digitalWrite(9, HIGH);\n  delay(100);\n  digitalWrite(9, LOW);\n  digitalWrite(10, HIGH);\n  delay(100);\n  digitalWrite(10, LOW);\n  digitalWrite(11, HIGH);\n  delay(100);\n  digitalWrite(11, LOW);\n  digitalWrite(12, HIGH);\n  delay(100);\n  digitalWrite(12, LOW);\n}` },
+            { name: "Evaluación 4: Pares vs Impares", instructions: ["1. Enciende los pines impares (13, 11, 9, 7) por 500 ms.", "2. Apágalos y enciende los pines pares (12, 10, 8) por 500 ms.", "3. Repite."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  digitalWrite(11, HIGH);\n  digitalWrite(9, HIGH);\n  digitalWrite(7, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  digitalWrite(11, LOW);\n  digitalWrite(9, LOW);\n  digitalWrite(7, LOW);\n  delay(100);\n  digitalWrite(12, HIGH);\n  digitalWrite(10, HIGH);\n  digitalWrite(8, HIGH);\n  delay(500);\n  digitalWrite(12, LOW);\n  digitalWrite(10, LOW);\n  digitalWrite(8, LOW);\n  delay(100);\n}` },
+            { name: "Evaluación 5: Convergencia", instructions: ["1. Enciende los extremos (13 y 7) por 400 ms y apágalos.", "2. Enciende el siguiente par (12 y 8) por 400 ms y apágalos.", "3. Continúa hasta que el LED central (10) se encienda solo."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  digitalWrite(7, HIGH);\n  delay(400);\n  digitalWrite(13, LOW);\n  digitalWrite(7, LOW);\n  delay(100);\n  digitalWrite(12, HIGH);\n  digitalWrite(8, HIGH);\n  delay(400);\n  digitalWrite(12, LOW);\n  digitalWrite(8, LOW);\n  delay(100);\n  digitalWrite(11, HIGH);\n  digitalWrite(9, HIGH);\n  delay(400);\n  digitalWrite(11, LOW);\n  digitalWrite(9, LOW);\n  delay(100);\n  digitalWrite(10, HIGH);\n  delay(400);\n  digitalWrite(10, LOW);\n  delay(100);\n}` },
+            { name: "Evaluación 6: Acumulativo", instructions: ["1. Enciende el PIN 13.", "2. 250 ms después, enciende el 12 (dejando el 13 encendido).", "3. Continúa hasta que todos estén encendidos.", "4. Apaga todos y reinicia tras 1 segundo."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  delay(250);\n  digitalWrite(12, HIGH);\n  delay(250);\n  digitalWrite(11, HIGH);\n  delay(250);\n  digitalWrite(10, HIGH);\n  delay(250);\n  digitalWrite(9, HIGH);\n  delay(250);\n  digitalWrite(8, HIGH);\n  delay(250);\n  digitalWrite(7, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  digitalWrite(12, LOW);\n  digitalWrite(11, LOW);\n  digitalWrite(10, LOW);\n  digitalWrite(9, LOW);\n  digitalWrite(8, LOW);\n  digitalWrite(7, LOW);\n  delay(1000);\n}` },
+            { name: "Evaluación 7: Doble Flash Secuencial", instructions: ["1. Haz que el PIN 13 parpadee 2 veces (150 ms ON, 150 ms OFF).", "2. Continúa con el PIN 12, y así sucesivamente hasta el 7.", "3. Repite."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH); delay(150); digitalWrite(13, LOW); delay(150);\n  digitalWrite(13, HIGH); delay(150); digitalWrite(13, LOW); delay(150);\n  digitalWrite(12, HIGH); delay(150); digitalWrite(12, LOW); delay(150);\n  digitalWrite(12, HIGH); delay(150); digitalWrite(12, LOW); delay(150);\n  digitalWrite(11, HIGH); delay(150); digitalWrite(11, LOW); delay(150);\n  digitalWrite(11, HIGH); delay(150); digitalWrite(11, LOW); delay(150);\n  digitalWrite(10, HIGH); delay(150); digitalWrite(10, LOW); delay(150);\n  digitalWrite(10, HIGH); delay(150); digitalWrite(10, LOW); delay(150);\n  digitalWrite(9, HIGH); delay(150); digitalWrite(9, LOW); delay(150);\n  digitalWrite(9, HIGH); delay(150); digitalWrite(9, LOW); delay(150);\n  digitalWrite(8, HIGH); delay(150); digitalWrite(8, LOW); delay(150);\n  digitalWrite(8, HIGH); delay(150); digitalWrite(8, LOW); delay(150);\n  digitalWrite(7, HIGH); delay(150); digitalWrite(7, LOW); delay(150);\n  digitalWrite(7, HIGH); delay(150); digitalWrite(7, LOW); delay(150);\n}` },
+            { name: "Evaluación 8: Grupos", instructions: ["1. Enciende los LEDs 13, 12, 11 por 600 ms.", "2. Apágalos y enciende 10, 9, 8 por 600 ms.", "3. Apágalos y enciende el 7 solo por 600 ms.", "4. Repite."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  digitalWrite(12, HIGH);\n  digitalWrite(11, HIGH);\n  delay(600);\n  digitalWrite(13, LOW);\n  digitalWrite(12, LOW);\n  digitalWrite(11, LOW);\n  delay(100);\n  digitalWrite(10, HIGH);\n  digitalWrite(9, HIGH);\n  digitalWrite(8, HIGH);\n  delay(600);\n  digitalWrite(10, LOW);\n  digitalWrite(9, LOW);\n  digitalWrite(8, LOW);\n  delay(100);\n  digitalWrite(7, HIGH);\n  delay(600);\n  digitalWrite(7, LOW);\n  delay(100);\n}` },
+            { name: "Evaluación 9: Apagado Secuencial", instructions: ["1. Enciende todos los LEDs a la vez por 1 segundo.", "2. Apágalos uno por uno, del 13 al 7 (200 ms entre cada apagado).", "3. Espera 1 segundo y reinicia."], correctCode: setupCode + `void loop() {\n  digitalWrite(13, HIGH);\n  digitalWrite(12, HIGH);\n  digitalWrite(11, HIGH);\n  digitalWrite(10, HIGH);\n  digitalWrite(9, HIGH);\n  digitalWrite(8, HIGH);\n  digitalWrite(7, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(200);\n  digitalWrite(12, LOW);\n  delay(200);\n  digitalWrite(11, LOW);\n  delay(200);\n  digitalWrite(10, LOW);\n  delay(200);\n  digitalWrite(9, LOW);\n  delay(200);\n  digitalWrite(8, LOW);\n  delay(200);\n  digitalWrite(7, LOW);\n  delay(1000);\n}` },
+            { name: "Evaluación 10: Efecto Carga", instructions: ["1. Enciende y apaga el PIN 7 (100 ms), luego el 8, y así hasta el 13.", "2. Al final, enciende todos los LEDs por 1.5 segundos y reinicia."], correctCode: setupCode + `void loop() {\n  digitalWrite(7, HIGH);\n  delay(100);\n  digitalWrite(7, LOW);\n  digitalWrite(8, HIGH);\n  delay(100);\n  digitalWrite(8, LOW);\n  digitalWrite(9, HIGH);\n  delay(100);\n  digitalWrite(9, LOW);\n  digitalWrite(10, HIGH);\n  delay(100);\n  digitalWrite(10, LOW);\n  digitalWrite(11, HIGH);\n  delay(100);\n  digitalWrite(11, LOW);\n  digitalWrite(12, HIGH);\n  delay(100);\n  digitalWrite(12, LOW);\n  digitalWrite(13, HIGH);\n  delay(100);\n  digitalWrite(13, LOW);\n  delay(500);\n  digitalWrite(13, HIGH);\n  digitalWrite(12, HIGH);\n  digitalWrite(11, HIGH);\n  digitalWrite(10, HIGH);\n  digitalWrite(9, HIGH);\n  digitalWrite(8, HIGH);\n  digitalWrite(7, HIGH);\n  delay(1500);\n  digitalWrite(13, LOW);\n  digitalWrite(12, LOW);\n  digitalWrite(11, LOW);\n  digitalWrite(10, LOW);\n  digitalWrite(9, LOW);\n  digitalWrite(8, LOW);\n  digitalWrite(7, LOW);\n  delay(500);\n}` },
         ];
-
+        
         const questions = [
-            {
-                text: "¿Por qué se utiliza una resistencia de 220 Ohm para un LED en este circuito?",
-                options: [
-                    { text: "Para aumentar la corriente y el brillo del LED.", isCorrect: false },
-                    { text: "Para proteger el LED del exceso de corriente.", isCorrect: true },
-                    { text: "Para disminuir la tensión en la placa de Arduino.", isCorrect: false }
-                ]
-            },
-            {
-                text: "¿Qué significa el pin 'GND' en la placa de Arduino y para qué sirve?",
-                options: [
-                    { text: "Es un pin de entrada analógica.", isCorrect: false },
-                    { text: "Es el pin de tierra, que completa el circuito eléctrico.", isCorrect: true },
-                    { text: "Es un pin para salidas de alto voltaje.", isCorrect: false }
-                ]
-            },
-            {
-                text: "¿Qué modelo de placa de Arduino es más comúnmente utilizado para proyectos como este?",
-                options: [
-                    { text: "Arduino Mega", isCorrect: false },
-                    { text: "Arduino Leonardo", isCorrect: false },
-                    { text: "Arduino Uno", isCorrect: true }
-                ]
-            },
-            {
-                text: "¿Qué función se utiliza en Arduino para configurar un pin como entrada o salida?",
-                options: [
-                    { text: "digitalWrite()", isCorrect: false },
-                    { text: "pinMode()", isCorrect: true },
-                    { text: "delay()", isCorrect: false }
-                ]
-            },
-            {
-                text: "¿Cuál es el propósito de la función `loop()` en un programa de Arduino?",
-                options: [
-                    { text: "Se ejecuta una sola vez al encender la placa.", isCorrect: false },
-                    { text: "Contiene el código principal que se repite indefinidamente.", isCorrect: true },
-                    { text: "Se utiliza para declarar variables.", isCorrect: false }
-                ]
-            }
+            { text: "¿Cuál es la función principal de una resistencia en un circuito con un LED y un Arduino UNO?", options: [ { text: "Aumentar el brillo del LED.", isCorrect: false }, { text: "Limitar la corriente para proteger el LED y el pin del Arduino.", isCorrect: true }, { text: "Almacenar energía para que el LED siga encendido un tiempo.", isCorrect: false } ] },
+            { text: "En un LED estándar, la pata más larga corresponde al terminal...?", options: [ { text: "Cátodo (negativo), y se conecta a GND.", isCorrect: false }, { text: "Neutro, y se puede conectar a cualquier pin.", isCorrect: false }, { text: "Ánodo (positivo), y se conecta al pin digital (o a 5V a través de la resistencia).", isCorrect: true } ] },
+            { text: "En un protoboard estándar, ¿cómo están conectadas internamente las filas de 5 agujeros?", options: [ { text: "Todas están conectadas entre sí en un gran bloque.", isCorrect: false }, { text: "Están conectadas horizontalmente, pero separadas por el canal central.", isCorrect: true }, { text: "Están conectadas verticalmente en columnas largas.", isCorrect: false } ] },
+            { text: "¿Qué voltaje proporciona un pin digital de un Arduino UNO cuando se configura como `OUTPUT` y se establece en `HIGH`?", options: [ { text: "Aproximadamente 5 Voltios.", isCorrect: true }, { text: "Aproximadamente 3.3 Voltios.", isCorrect: false }, { text: "Aproximadamente 9 Voltios.", isCorrect: false } ] },
+            { text: "Para completar un circuito simple (Arduino -> Resistencia -> LED -> ...), el último componente debe conectarse a un pin específico del Arduino UNO. ¿Cuál es?", options: [ { text: "Al pin VIN.", isCorrect: false }, { text: "A cualquier otro pin digital.", isCorrect: false }, { text: "Al pin GND (Tierra).", isCorrect: true } ] }
         ];
 
-        let selectedSequence = null;
-        let simulationInterval = null;
-        let studentName = "";
-        let studentKey = "";
-        let isAdmin = false;
-        let currentScore = 0;
-        let codeResponses = [];
-        let questionResponses = [];
-        let currentQuestionIndex = 0;
-        let selectedAnswerIndex = -1;
+        let selectedSequence = null, simulationInterval = null, studentName = "", studentKey = "", isAdmin = false;
+        let currentScore = 0, currentQuestionScore = 0, currentQuestionIndex = 0, selectedAnswerIndex = -1;
+        let codeResponses = [], questionResponses = [];
 
-        function showAlert(title, message) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-message').innerText = message;
-            document.getElementById('alert-modal').classList.remove('hidden');
-        }
-
-        function hideAlert() {
-            document.getElementById('alert-modal').classList.add('hidden');
-        }
-
-        function runCode() {
+        function showAlert(title, message) { document.getElementById('modal-title').innerText = title; document.getElementById('modal-message').innerText = message; document.getElementById('alert-modal').classList.remove('hidden'); }
+        function hideAlert() { document.getElementById('alert-modal').classList.add('hidden'); }
+        
+        function stopSimulation() {
             if (simulationInterval) {
                 clearInterval(simulationInterval);
                 simulationInterval = null;
-                document.getElementById('run-button-text').innerText = "Ejecutar Código";
-                ledElements.forEach(led => {
-                    led.classList.remove('led-active');
-                    led.style.backgroundColor = '';
-                    led.style.color = '';
-                });
-                return;
+                document.getElementById('run-button-text').innerText = "Ejecutar Simulación";
+                ledElements.forEach(led => { led.classList.remove('led-active'); led.style.backgroundColor = ''; led.style.color = ''; });
             }
+        }
 
+        function runCode() {
+            if (simulationInterval) { stopSimulation(); return; }
             document.getElementById('run-button-text').innerText = "Detener Simulación";
-            
             let currentLedIndex = 0;
-            const sequenceLength = ledPins.length;
-
+            const colors = ['#facc15', '#3b82f6', '#ef4444', '#d946ef', '#4ade80', '#22d3ee', '#f97316'];
             simulationInterval = setInterval(() => {
-                ledElements.forEach(led => {
-                    led.classList.remove('led-active');
-                    led.style.backgroundColor = '';
-                    led.style.color = '';
-                });
-
-                if (currentLedIndex < sequenceLength) {
-                    ledElements[currentLedIndex].classList.add('led-active');
-                    ledElements[currentLedIndex].style.backgroundColor = getColorForLed(ledPins[currentLedIndex]);
-                    ledElements[currentLedIndex].style.color = getColorForLed(ledPins[currentLedIndex]);
-                }
-
-                currentLedIndex++;
-                if (currentLedIndex >= sequenceLength) {
-                    setTimeout(() => {
-                        ledElements.forEach(led => {
-                            led.classList.remove('led-active');
-                            led.style.backgroundColor = '';
-                            led.style.color = '';
-                        });
-                    }, 500);
-                    currentLedIndex = 0;
-                }
-            }, 600);
+                ledElements.forEach(led => { led.classList.remove('led-active'); led.style.backgroundColor = ''; led.style.color = ''; });
+                const ledToActivate = ledElements[currentLedIndex];
+                ledToActivate.classList.add('led-active');
+                ledToActivate.style.backgroundColor = colors[currentLedIndex];
+                ledToActivate.style.color = colors[currentLedIndex];
+                currentLedIndex = (currentLedIndex + 1) % ledElements.length;
+            }, 300);
         }
 
-        function getColorForLed(pin) {
-            switch(pin) {
-                case 13: return '#facc15';
-                case 12: return '#3b82f6';
-                case 11: return '#ef4444';
-                case 10: return '#d946ef';
-                case 9: return '#4ade80';
-                case 8: return '#22d3ee';
-                case 7: return '#e2e8f0';
-                default: return '#e2e8f0';
-            }
-        }
-        
         function submitCode() {
-            if (!selectedSequence) {
-                showAlert('Error', 'No se ha seleccionado una tarea. Por favor, elige una del menú.');
-                return;
-            }
-
+            stopSimulation();
+            if (!selectedSequence) { showAlert('Error', 'No se ha seleccionado una tarea.'); return; }
             const userCode = document.getElementById('code-editor').value;
-                
-            const correctCode = selectedSequence.correctCode
-                .replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')
-                .replace(/\s+/g, ' ')
-                .trim();
-            
-            const normalizeCode = (code) => {
-                let tempCode = code;
-                const pinAssignments = {};
-                const varRegex = /int\s+(\w+)\s*=\s*(\d+)\s*;/g;
-                let match;
-                while ((match = varRegex.exec(tempCode)) !== null) {
-                    pinAssignments[match[1]] = match[2];
-                }
-                
-                for (const [varName, pinValue] of Object.entries(pinAssignments)) {
-                    const varUseRegex = new RegExp(`\\b${varName}\\b`, 'g');
-                    tempCode = tempCode.replace(varUseRegex, pinValue);
-                }
-                
-                return tempCode
-                    .replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')
-                    .replace(/\s+/g, ' ')
-                    .trim();
-            };
-            
-            const normalizedUserCode = normalizeCode(userCode);
-            const normalizedCorrectCode = normalizeCode(correctCode);
-            
-            const isCorrect = normalizedUserCode === normalizedCorrectCode;
+            const normalizeCode = (code) => code.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '').trim();
+            const isCorrect = normalizeCode(userCode) === normalizeCode(selectedSequence.correctCode);
             const finalScoreCode = isCorrect ? 100 : 0;
-            
-            codeResponses.push({
-                task: selectedSequence.name,
-                userCode: userCode,
-                isCorrect: isCorrect,
-                score: finalScoreCode
-            });
-            
-            currentScore += finalScoreCode;
-            updateScoreDisplay();
+            codeResponses.push({ task: selectedSequence.name, userCode: userCode, isCorrect: isCorrect, score: finalScoreCode });
+            currentScore = currentQuestionScore + finalScoreCode;
             showFinalScreen();
         }
 
         function updateScoreDisplay() {
-            const totalScore = 150;
+            currentQuestionScore = questionResponses.reduce((sum, res) => sum + res.score, 0);
             const scoreDisplayElements = [document.getElementById('score-display'), document.getElementById('question-score-display')];
-            scoreDisplayElements.forEach(el => {
-                if (el) el.innerText = `Puntuación: ${currentScore} / ${totalScore}`;
-            });
+            scoreDisplayElements.forEach(el => { if (el) el.innerText = `Puntuación: ${currentQuestionScore} / 150`; });
         }
         
         function updateInstructions(sequenceIndex) {
             selectedSequence = sequences[sequenceIndex];
             const instructionsList = document.getElementById('instructions-list');
             instructionsList.innerHTML = '';
-            selectedSequence.instructions.forEach(instruction => {
-                const li = document.createElement('li');
-                li.innerText = instruction;
-                instructionsList.appendChild(li);
-            });
+            selectedSequence.instructions.forEach(instruction => { const li = document.createElement('li'); li.innerText = instruction; instructionsList.appendChild(li); });
         }
 
         function populateSequenceSelector(preselectedIndex) {
             const selector = document.getElementById('sequence-selector');
             selector.innerHTML = '';
-            
-            const taskMapping = [
-                { name: "Evaluación 1 (Claves 1, 11, 21, 31)", index: 0 },
-                { name: "Evaluación 2 (Claves 2, 12, 22, 32)", index: 1 },
-                { name: "Evaluación 3 (Claves 3, 13, 23, 33)", index: 2 },
-                { name: "Evaluación 4 (Claves 4, 14, 24)", index: 3 },
-                { name: "Evaluación 5 (Claves 5, 15, 25)", index: 4 },
-                { name: "Evaluación 6 (Claves 6, 16, 26)", index: 5 },
-                { name: "Evaluación 7 (Claves 7, 17, 27)", index: 6 },
-                { name: "Evaluación 8 (Claves 8, 18, 28)", index: 7 },
-                { name: "Evaluación 9 (Claves 9, 19, 29)", index: 8 },
-                { name: "Evaluación 10 (Claves 10, 20, 30)", index: 9 },
-            ];
-
-            taskMapping.forEach(task => {
-                const option = document.createElement('option');
-                option.value = task.index;
-                option.innerText = task.name;
-                selector.appendChild(option);
-            });
-
+            sequences.forEach((seq, index) => { const option = document.createElement('option'); option.value = index; option.innerText = seq.name; selector.appendChild(option); });
             selector.selectedIndex = preselectedIndex;
-            selector.disabled = !isAdmin;
-
-            if (isAdmin) {
-                selector.addEventListener('change', (event) => {
-                    const newIndex = parseInt(event.target.value);
-                    updateInstructions(newIndex);
-                    document.getElementById('code-editor').value = sequences[newIndex].correctCode;
-                });
-            }
-            
+            selector.disabled = false;
+            selector.addEventListener('change', (event) => {
+                const newIndex = parseInt(event.target.value);
+                updateInstructions(newIndex);
+                if (isAdmin) { document.getElementById('code-editor').value = sequences[newIndex].correctCode; }
+            });
             updateInstructions(preselectedIndex);
         }
 
         function startEvaluation() {
             const keyInput = document.getElementById('student-key').value.trim();
             const nameInput = document.getElementById('student-name').value.trim();
-
-            if (!keyInput || !nameInput) {
-                showAlert('Error', 'Por favor, completa todos los campos.');
-                return;
-            }
-
-            const parsedKey = parseInt(keyInput);
-            
-            if (parsedKey === 5686) {
-                isAdmin = true;
-                studentKey = "Admin";
-            } else if (isNaN(parsedKey) || parsedKey < 1 || parsedKey > 33) {
-                showAlert('Error', 'La clave del estudiante debe ser un número entre 1 y 33 (o la clave de administrador 5686).');
-                return;
-            } else {
-                studentKey = keyInput;
-                isAdmin = false;
-            }
-
-            const nameParts = nameInput.split(' ');
-            if (nameParts.length < 2) {
-                showAlert('Error', 'Por favor, ingresa tu nombre completo (nombre y apellidos).');
-                return;
-            }
-            
+            if (!keyInput || !nameInput) { showAlert('Error', 'Por favor, completa todos los campos.'); return; }
+            if (keyInput === "5686") { isAdmin = true; studentKey = "Admin"; } else { studentKey = keyInput; isAdmin = false; }
             studentName = nameInput;
             document.getElementById('login-screen').classList.add('hidden');
-            
             showQuestionScreen();
         }
         
@@ -1068,7 +413,8 @@ void loop() {
             questionData.options.forEach((option, index) => {
                 const button = document.createElement('button');
                 button.innerText = option.text;
-                button.className = 'bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg text-left transition duration-300';
+                button.className = 'bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg text-left transition';
+                if (isAdmin && option.isCorrect) { button.classList.add('border-4', 'border-green-500'); }
                 button.onclick = () => selectAnswer(index, event.currentTarget);
                 optionsContainer.appendChild(button);
             });
@@ -1077,178 +423,97 @@ void loop() {
 
         function selectAnswer(index, buttonElement) {
             selectedAnswerIndex = index;
-            const options = document.getElementById('answer-options').children;
-            for (let i = 0; i < options.length; i++) {
-                options[i].classList.remove('bg-blue-500', 'text-white');
-                options[i].classList.add('bg-gray-200', 'text-gray-800');
-            }
-            buttonElement.classList.remove('bg-gray-200', 'text-gray-800');
+            const options = Array.from(document.getElementById('answer-options').children);
+            options.forEach(btn => btn.classList.remove('bg-blue-500', 'text-white'));
             buttonElement.classList.add('bg-blue-500', 'text-white');
         }
 
         function submitQuestion() {
-            if (selectedAnswerIndex === -1) {
-                showAlert('Atención', 'Por favor, selecciona una respuesta.');
-                return;
-            }
-
+            if (selectedAnswerIndex === -1 && !isAdmin) { showAlert('Atención', 'Por favor, selecciona una respuesta.'); return; }
+            if (isAdmin && selectedAnswerIndex === -1) { selectedAnswerIndex = questions[currentQuestionIndex].options.findIndex(opt => opt.isCorrect); }
             const currentQuestion = questions[currentQuestionIndex];
             const selectedOption = currentQuestion.options[selectedAnswerIndex];
             const isCorrect = selectedOption.isCorrect;
-            
-            questionResponses.push({
-                question: currentQuestion.text,
-                userAnswer: selectedOption.text,
-                correctAnswer: currentQuestion.options.find(opt => opt.isCorrect).text,
-                isCorrect: isCorrect,
-                score: isCorrect ? 10 : 0
-            });
-
-            const feedbackText = document.getElementById('question-feedback-text');
+            questionResponses.push({ question: currentQuestion.text, userAnswer: selectedOption.text, correctAnswer: currentQuestion.options.find(opt => opt.isCorrect).text, isCorrect: isCorrect, score: isCorrect ? 10 : 0 });
             const feedbackContainer = document.getElementById('question-feedback');
             feedbackContainer.classList.remove('hidden');
-
-            if (isCorrect) {
-                currentScore += 10;
-                feedbackText.innerText = '¡Respuesta correcta! Ganaste 10 puntos.';
-                feedbackText.className = 'text-green-600 font-bold';
-            } else {
-                feedbackText.innerHTML = `Respuesta incorrecta. La respuesta correcta era: <strong class="text-blue-600">${currentQuestion.options.find(opt => opt.isCorrect).text}</strong>`;
-                feedbackText.className = 'text-red-600 font-bold';
-            }
-
+            if (isCorrect) { feedbackContainer.innerHTML = `<p class="text-green-600 font-bold">¡Respuesta correcta!</p>`;
+            } else { feedbackContainer.innerHTML = `<p class="text-red-600 font-bold">Respuesta incorrecta. La correcta era: <strong class="text-blue-600 block mt-1">${currentQuestion.options.find(opt => opt.isCorrect).text}</strong></p>`; }
             updateScoreDisplay();
-
             setTimeout(() => {
                 currentQuestionIndex++;
                 selectedAnswerIndex = -1;
-                if (currentQuestionIndex < questions.length) {
-                    displayCurrentQuestion();
-                } else {
-                    showCodeEvaluationScreen();
-                }
-            }, 2500);
+                if (currentQuestionIndex < questions.length) { displayCurrentQuestion(); } 
+                else { showCodeEvaluationScreen(); }
+            }, 2000);
         }
 
         function showCodeEvaluationScreen() {
             document.getElementById('question-screen').classList.add('hidden');
             document.getElementById('evaluation-screen').classList.remove('hidden');
-            
-            let taskIndex = 0;
-            if (!isAdmin) {
-                taskIndex = (parseInt(studentKey) - 1) % 10;
-            }
-            
-            if (isAdmin) {
-                document.getElementById('admin-message').classList.remove('hidden');
-            }
-
-            populateSequenceSelector(taskIndex);
-            document.getElementById('code-editor').value = isAdmin ? sequences[taskIndex].correctCode : '';
+            document.getElementById('score-display').innerText = `Puntuación: ${currentQuestionScore} / 150`;
+            if (isAdmin) { document.getElementById('admin-message').classList.remove('hidden'); }
+            populateSequenceSelector(0);
+            if (isAdmin) { document.getElementById('code-editor').value = sequences[0].correctCode; }
         }
 
         function showFinalScreen() {
             document.getElementById('evaluation-screen').classList.add('hidden');
-            document.getElementById('question-screen').classList.add('hidden');
             document.getElementById('final-screen').classList.remove('hidden');
-            
             const date = new Date().toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' });
-            document.getElementById('report-metadata').innerHTML = `
-                <p class="text-lg"><strong>Estudiante:</strong> ${studentName}</p>
-                <p class="text-lg"><strong>Clave:</strong> ${studentKey}</p>
-                <p class="text-sm text-gray-400"><strong>Fecha de finalización:</strong> ${date}</p>
-            `;
+            document.getElementById('report-metadata').innerHTML = `<p class="text-lg"><strong>Estudiante:</strong> ${studentName}</p><p class="text-lg"><strong>Clave:</strong> ${studentKey}</p><p class="text-sm text-gray-400"><strong>Fecha:</strong> ${date}</p>`;
             const totalScore = 150;
-            const finalScoreElement = document.getElementById('final-score');
-            finalScoreElement.innerText = `${currentScore} / ${totalScore}`;
-
+            document.getElementById('final-score').innerText = `${currentScore} / ${totalScore}`;
             const progressBar = document.getElementById('score-progress-bar');
             const percentage = Math.round((currentScore / totalScore) * 100);
-            
-            setTimeout(() => { 
-                progressBar.style.width = `${percentage}%`;
-                progressBar.innerText = `${percentage}%`;
-
-                if (percentage < 60) {
-                    progressBar.style.backgroundColor = '#ef4444'; 
-                    finalScoreElement.style.color = '#ef4444';
-                } else if (percentage < 80) {
-                    progressBar.style.backgroundColor = '#f59e0b';
-                    finalScoreElement.style.color = '#f59e0b';
-                } else {
-                    progressBar.style.backgroundColor = '#22c55e';
-                    finalScoreElement.style.color = '#22c55e';
-                }
+            setTimeout(() => {
+                progressBar.style.width = `${percentage}%`; progressBar.innerText = `${percentage}%`;
+                const finalScoreEl = document.getElementById('final-score');
+                if (percentage < 60) { progressBar.style.backgroundColor = '#ef4444'; finalScoreEl.style.color = '#ef4444'; }
+                else if (percentage < 80) { progressBar.style.backgroundColor = '#f59e0b'; finalScoreEl.style.color = '#f59e0b'; }
+                else { progressBar.style.backgroundColor = '#22c55e'; finalScoreEl.style.color = '#22c55e'; }
             }, 100);
-
-            const questionsSummary = document.getElementById('questions-summary');
-            questionsSummary.innerHTML = `
-                <p class="text-sm font-semibold mb-4">Puntuación en preguntas: ${questionResponses.reduce((sum, res) => sum + res.score, 0)} / 50</p>
-                <ul class="list-disc list-inside space-y-4">
-                    ${questionResponses.map(res => `
-                        <li>
-                            <p><strong>Pregunta:</strong> ${res.question}</p>
-                            <p><strong>Tu respuesta:</strong> 
-                                <span class="${res.isCorrect ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}">${res.userAnswer}</span> 
-                                <strong class="${res.isCorrect ? 'text-green-600' : 'text-red-600'}">(+${res.score} puntos)</strong>
-                            </p>
-                            ${!res.isCorrect ? `<p><strong>Respuesta correcta:</strong> <span class="text-blue-600">${res.correctAnswer}</span></p>` : ''}
-                        </li>
-                    `).join('')}
-                </ul>
-            `;
-            
-            const codeSummary = document.getElementById('code-summary');
-            codeSummary.innerHTML = `
-                <p class="text-sm font-semibold mb-4">Puntuación en código: ${codeResponses.reduce((sum, res) => sum + res.score, 0)} / 100</p>
-                <ul class="list-disc list-inside">
-                    ${codeResponses.map(res => `
-                        <li>
-                            <p><strong>Tarea:</strong> ${res.task} (<span class="${res.isCorrect ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}">${res.isCorrect ? 'Correcto' : 'Incorrecto'}</span>) - <strong class="${res.isCorrect ? 'text-green-600' : 'text-red-600'}">Puntuación: ${res.score} / 100 puntos</strong></p>
-                            <p class="mt-2 mb-1 font-semibold text-gray-800">Tu Código:</p>
-                            <pre class="code-block text-sm">${res.userCode.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-                        </li>
-                    `).join('')}
-                </ul>
-            `;
+            document.getElementById('questions-summary').innerHTML = `<p class="text-sm font-semibold mb-4">Puntuación en preguntas: ${questionResponses.reduce((s, r) => s + r.score, 0)} / 50</p><ul class="list-disc list-inside space-y-4">${questionResponses.map(res => `<li><p><strong>Pregunta:</strong> ${res.question}</p><p><strong>Tu respuesta:</strong> <span class="${res.isCorrect ? 'text-green-600' : 'text-red-600'} font-semibold">${res.userAnswer}</span> (+${res.score} pts)</p>${!res.isCorrect ? `<p><strong>Correcta:</strong> <span class="text-blue-600">${res.correctAnswer}</span></p>` : ''}</li>`).join('')}</ul>`;
+            document.getElementById('code-summary').innerHTML = `<p class="text-sm font-semibold mb-4">Puntuación en código: ${codeResponses.reduce((s, r) => s + r.score, 0)} / 100</p><ul class="list-disc list-inside">${codeResponses.map(res => `<li><p><strong>Tarea:</strong> ${res.task} (<span class="${res.isCorrect ? 'text-green-600' : 'text-red-600'} font-semibold">${res.isCorrect ? 'Correcto' : 'Incorrecto'}</span>) - Pts: ${res.score}</p><p class="mt-2 mb-1 font-semibold text-gray-800">Tu Código:</p><pre class="code-block text-sm">${res.userCode.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre></li>`).join('')}</ul>`;
         }
         
+        // --- FUNCIÓN DE DESCARGA PDF CORREGIDA ---
         function downloadReport(format) {
             const reportContent = document.getElementById('report-content');
             const downloadSection = document.getElementById('download-section');
-            
             downloadSection.style.display = 'none';
 
-            html2canvas(reportContent, { scale: 2 }).then(canvas => {
+            html2canvas(reportContent, { scale: 2, useCORS: true }).then(canvas => {
+                const fileName = `reporte_${studentName.replace(/\s/g, '_')}`;
+                const imgData = canvas.toDataURL('image/png');
+                
                 if (format === 'png') {
-                    const imgData = canvas.toDataURL('image/png');
                     const link = document.createElement('a');
-                    link.download = `reporte_evaluacion_${studentName.replace(/\s/g, '_')}.png`;
+                    link.download = `${fileName}.png`;
                     link.href = imgData;
-                    document.body.appendChild(link);
                     link.click();
-                    document.body.removeChild(link);
                 } else if (format === 'pdf') {
                     const { jsPDF } = window.jspdf;
-                    const imgData = canvas.toDataURL('image/png');
                     const pdf = new jsPDF('p', 'mm', 'a4');
-                    const imgWidth = 210;
-                    const pageHeight = 297;
-                    const imgHeight = canvas.height * imgWidth / canvas.width;
-                    let heightLeft = imgHeight;
+                    const margin = 15; // Margen de 15mm
+                    const pdfWidth = pdf.internal.pageSize.getWidth() - (margin * 2);
+                    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+                    const pageHeight = pdf.internal.pageSize.getHeight() - (margin * 2);
+                    let heightLeft = pdfHeight;
                     let position = 0;
 
-                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    // Añadir la primera página
+                    pdf.addImage(imgData, 'PNG', margin, margin, pdfWidth, pdfHeight);
                     heightLeft -= pageHeight;
-
+                    
+                    // Añadir páginas adicionales si es necesario
                     while (heightLeft > 0) {
-                        position -= pageHeight;
+                        position = heightLeft - pdfHeight;
                         pdf.addPage();
-                        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                        pdf.addImage(imgData, 'PNG', margin, position + margin, pdfWidth, pdfHeight);
                         heightLeft -= pageHeight;
                     }
-
-                    pdf.save(`reporte_evaluacion_${studentName.replace(/\s/g, '_')}.pdf`);
+                    pdf.save(`${fileName}.pdf`);
                 }
                 
                 downloadSection.style.display = 'block';
